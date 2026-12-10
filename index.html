@@ -20,6 +20,7 @@ h2{margin:36px 0 14px;color:var(--acc);letter-spacing:3px;font-size:16px;text-tr
 .card h3{margin:0 0 6px;font-size:21px}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:20px;margin-right:6px;background:rgba(255,255,255,.12)}
 .tag.acc{background:var(--acc);color:#141007}
+.tag.steam{background:#1c548c;color:#fff}
 .meta{color:var(--dim);font-size:14px;margin:6px 0}
 .news{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
 footer{padding:20px 6vw 40px;color:var(--dim);font-size:13px}
@@ -45,8 +46,11 @@ fetch("catalogo.json",{cache:"no-store"}).then(r=>r.json()).then(c=>{
   document.getElementById("news").innerHTML=(c.news||[]).map(n=>`<div class="news"><b>${esc(n.version)} · ${esc(n.title)}</b> <span class="meta">${esc(n.date)}</span><div>${esc(n.text)}</div></div>`).join("");
   for(const m of c.modules||[]){
     const box=document.getElementById(m.type==="comunidad"?"comunidad":"oficial");
-    const st=m.status==="proximamente"?'<span class="tag">PRÓXIMAMENTE</span>':(m.type==="incluido"?'<span class="tag">CON EL JUEGO</span>':'<span class="tag acc">DISPONIBLE</span>');
-    box.insertAdjacentHTML("beforeend",`<div class="card" id="${esc(m.id)}"><img src="${esc(m.image)}" alt=""><div class="b"><h3>${esc(m.name)}</h3>${st}<span class="tag">${esc(KIND[m.kind]||m.kind)}</span><div class="meta">${m.version?"v"+esc(m.version)+" · ":""}${esc(m.author)}</div><div>${esc(m.description)}</div></div></div>`);
+    const isNew=m.new||(m.date&&(Date.now()-Date.parse(m.date))/864e5<14);
+    let st=(isNew?'<span class="tag acc">NUEVO</span>':'')+(m.steam_url?'<span class="tag steam">STEAM</span>':'');
+    st+=m.status==="proximamente"?'<span class="tag">PRÓXIMAMENTE</span>':(m.type==="incluido"?'<span class="tag">CON EL JUEGO</span>':'<span class="tag">DISPONIBLE</span>');
+    const steam=m.steam_url?`<div style="margin-top:10px"><a href="${esc(m.steam_url)}">Ver en Steam</a></div>`:"";
+    box.insertAdjacentHTML("beforeend",`<div class="card" id="${esc(m.id)}"><img src="${esc(m.image)}" alt=""><div class="b"><h3>${esc(m.name)}</h3>${st}<span class="tag">${esc(KIND[m.kind]||m.kind)}</span><div class="meta">${m.version?"v"+esc(m.version)+" · ":""}${esc(m.author)}</div><div>${esc(m.description)}</div>${steam}</div></div>`);
   }
 });
 </script>

@@ -1,5 +1,5 @@
 {
- "note": "Catalogo de modulos y novedades de FLIGHTSIMJET (PLAN.md 13.19). Lo lee la pestana MODULOS del juego desde https://fcruzp.github.io/flightsimjet-catalogo/catalogo.json (y tiene una copia dentro). Esquema: game/data/schemas/catalog.schema.json. Para publicar un cambio: editar este archivo (y subir 'updated'), poner las fotos en img/ (960x540) y ejecutar tools/publicar_catalogo.ps1",
+ "note": "Catalogo de modulos y novedades de FLIGHTSIMJET (PLAN.md 13.19). Lo lee la pestana MODULOS del juego desde https://fcruzp.github.io/flightsimjet-catalogo/catalogo.json (y tiene una copia dentro). Campos de cada modulo: new (true = sale NUEVO aunque no este listo), steam_url (pagina de la tienda: sale STEAM y VER EN STEAM). Esquema: game/data/schemas/catalog.schema.json. Para publicar un cambio: editar este archivo (y subir 'updated'), poner las fotos en img/ (1600x900) y ejecutar tools/publicar_catalogo.ps1",
  "format": 1,
  "updated": "2026-12-10",
  "modules": [
@@ -39,7 +39,9 @@
    "author": "FLIGHTSIMJET",
    "description": "La base de Eglin con sus dos pistas, ILS, luces y marcas de la FAA, calles de rodaje, hangares, tráfico que aterriza y despega, torre de control con voces y sus prácticas y misiones.",
    "image": "img/kvps.jpg",
-   "requires": ["theater/eglin"],
+   "requires": [
+    "theater/eglin"
+   ],
    "date": "2026-12-10"
   },
   {
@@ -52,7 +54,8 @@
    "description": "El caza de superioridad aérea F-15. Hoy ya vuela en el juego como tráfico de la base; más adelante será un avión que podrás pilotar.",
    "image": "img/f15.jpg",
    "requires": [],
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "new": true
   },
   {
    "id": "f14",
@@ -64,7 +67,8 @@
    "description": "El F-14 de la Marina, con alas de geometría variable. Hoy ya pasa como tráfico; más adelante será un avión que podrás pilotar.",
    "image": "img/f14.jpg",
    "requires": [],
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "new": true
   },
   {
    "id": "f16_ejemplo",
@@ -76,7 +80,9 @@
    "author": "FLIGHTSIMJET (plantilla para la comunidad)",
    "description": "Un F-16 que hereda del original con un HUD propio y un aviso de combustible. Es la plantilla para hacer tu propio avión: viene con la guía para crear módulos.",
    "image": "img/f16_ejemplo.jpg",
-   "requires": ["aircraft/f16"],
+   "requires": [
+    "aircraft/f16"
+   ],
    "link": "https://fcruzp.github.io/flightsimjet-catalogo/#f16_ejemplo",
    "date": "2026-12-10"
   }
