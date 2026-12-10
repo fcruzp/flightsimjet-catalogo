@@ -1,0 +1,98 @@
+{
+ "note": "Catalogo de modulos y novedades de FLIGHTSIMJET (PLAN.md 13.19). Lo lee la pestana MODULOS del juego desde https://fcruzp.github.io/flightsimjet-catalogo/catalogo.json (y tiene una copia dentro). Esquema: game/data/schemas/catalog.schema.json. Para publicar un cambio: editar este archivo (y subir 'updated'), poner las fotos en img/ (960x540) y ejecutar tools/publicar_catalogo.ps1",
+ "format": 1,
+ "updated": "2026-12-10",
+ "modules": [
+  {
+   "id": "f16",
+   "kind": "aircraft",
+   "name": "F-16C/D Fighting Falcon",
+   "type": "incluido",
+   "status": "disponible",
+   "version": "0.1.0",
+   "author": "FLIGHTSIMJET",
+   "description": "El caza multirrol F-16 con la aviónica del Block 50/52: modelo de vuelo de JSBSim, cabina con los mandos que se pulsan, HUD, MFD y DED vivos, armas y depósitos que pesan, y su Academia de 8 lecciones.",
+   "image": "img/f16.jpg",
+   "requires": [],
+   "date": "2026-12-10"
+  },
+  {
+   "id": "eglin",
+   "kind": "theater",
+   "name": "Eglin AFB y Florida Panhandle",
+   "type": "incluido",
+   "status": "disponible",
+   "version": "0.1.0",
+   "author": "FLIGHTSIMJET",
+   "description": "El norte de Florida alrededor de la base de Eglin: unos 205 km de terreno real, pinares, la bahía de Choctawhatchee, la costa del golfo y las ciudades de noche.",
+   "image": "img/eglin.jpg",
+   "requires": [],
+   "date": "2026-12-10"
+  },
+  {
+   "id": "kvps",
+   "kind": "airbase",
+   "name": "Eglin AFB (KVPS)",
+   "type": "incluido",
+   "status": "disponible",
+   "version": "0.1.0",
+   "author": "FLIGHTSIMJET",
+   "description": "La base de Eglin con sus dos pistas, ILS, luces y marcas de la FAA, calles de rodaje, hangares, tráfico que aterriza y despega, torre de control con voces y sus prácticas y misiones.",
+   "image": "img/kvps.jpg",
+   "requires": ["theater/eglin"],
+   "date": "2026-12-10"
+  },
+  {
+   "id": "f15",
+   "kind": "aircraft",
+   "name": "F-15 Eagle",
+   "type": "oficial",
+   "status": "proximamente",
+   "author": "FLIGHTSIMJET",
+   "description": "El caza de superioridad aérea F-15. Hoy ya vuela en el juego como tráfico de la base; más adelante será un avión que podrás pilotar.",
+   "image": "img/f15.jpg",
+   "requires": [],
+   "date": "2026-12-10"
+  },
+  {
+   "id": "f14",
+   "kind": "aircraft",
+   "name": "F-14 Tomcat",
+   "type": "oficial",
+   "status": "proximamente",
+   "author": "FLIGHTSIMJET",
+   "description": "El F-14 de la Marina, con alas de geometría variable. Hoy ya pasa como tráfico; más adelante será un avión que podrás pilotar.",
+   "image": "img/f14.jpg",
+   "requires": [],
+   "date": "2026-12-10"
+  },
+  {
+   "id": "f16_ejemplo",
+   "kind": "aircraft",
+   "name": "F-16 (módulo de ejemplo)",
+   "type": "comunidad",
+   "status": "disponible",
+   "version": "1.0.0",
+   "author": "FLIGHTSIMJET (plantilla para la comunidad)",
+   "description": "Un F-16 que hereda del original con un HUD propio y un aviso de combustible. Es la plantilla para hacer tu propio avión: viene con la guía para crear módulos.",
+   "image": "img/f16_ejemplo.jpg",
+   "requires": ["aircraft/f16"],
+   "link": "https://fcruzp.github.io/flightsimjet-catalogo/#f16_ejemplo",
+   "date": "2026-12-10"
+  }
+ ],
+ "news": [
+  {
+   "version": "0.10.0",
+   "date": "2026-12-10",
+   "title": "Menú de actividades",
+   "text": "Pantalla de inicio nueva con Academia (8 lecciones guiadas), prácticas con medallas, misiones con briefing y debriefing, vuelo libre con un mapa de la zona, bitácora y la pestaña de módulos."
+  },
+  {
+   "version": "0.9.0",
+   "date": "2026-12-10",
+   "title": "Torre de control",
+   "text": "La torre te da permiso para rodar, despegar y aterrizar, con voces de radio, flechas en el suelo hasta la pista y conversaciones con los demás aviones."
+  }
+ ]
+}

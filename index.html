@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIGHTSIMJET · Módulos y novedades</title>
+<style>
+:root{--acc:#eda82e;--text:#dbe0d6;--dim:#8c948c;--glass:#0e1418;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:#07090b;color:var(--text);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.45}
+header{padding:40px 6vw 10px}
+h1{margin:0;font-size:42px;letter-spacing:1px}
+.k{color:var(--acc);letter-spacing:4px;font-weight:700;font-size:14px;text-transform:uppercase}
+main{padding:0 6vw 60px}
+h2{margin:36px 0 14px;color:var(--acc);letter-spacing:3px;font-size:16px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .b{padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:20px;margin-right:6px;background:rgba(255,255,255,.12)}
+.tag.acc{background:var(--acc);color:#141007}
+.meta{color:var(--dim);font-size:14px;margin:6px 0}
+.news{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+footer{padding:20px 6vw 40px;color:var(--dim);font-size:13px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="k">FLIGHTSIMJET</div><h1>Módulos y novedades</h1><p class="meta" id="upd"></p></header>
+<main>
+<h2>Novedades</h2><div id="news"></div>
+<h2>Oficiales</h2><div class="grid" id="oficial"></div>
+<h2>Comunidad</h2><div class="grid" id="comunidad"></div>
+</main>
+<footer>
+Esta página es la misma lista que ves en el juego, en la pestaña MÓDULOS. Los módulos se instalan copiando su archivo <code>.pck</code> en la carpeta <code>mods</code> del juego.<br>
+Fotos sacadas del propio juego. Modelos del F-16, F-15 y F-14: Muhamad Mirza Arrafi (Sketchfab), CC BY 4.0, modificados. Mapa: ESA WorldCover 2021 (CC BY 4.0) y © colaboradores de OpenStreetMap (ODbL).
+</footer>
+<script>
+const KIND={aircraft:"Avión",theater:"Escenario",airbase:"Base aérea",campaign:"Campaña"};
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("catalogo.json",{cache:"no-store"}).then(r=>r.json()).then(c=>{
+  document.getElementById("upd").textContent="Actualizado el "+c.updated;
+  document.getElementById("news").innerHTML=(c.news||[]).map(n=>`<div class="news"><b>${esc(n.version)} · ${esc(n.title)}</b> <span class="meta">${esc(n.date)}</span><div>${esc(n.text)}</div></div>`).join("");
+  for(const m of c.modules||[]){
+    const box=document.getElementById(m.type==="comunidad"?"comunidad":"oficial");
+    const st=m.status==="proximamente"?'<span class="tag">PRÓXIMAMENTE</span>':(m.type==="incluido"?'<span class="tag">CON EL JUEGO</span>':'<span class="tag acc">DISPONIBLE</span>');
+    box.insertAdjacentHTML("beforeend",`<div class="card" id="${esc(m.id)}"><img src="${esc(m.image)}" alt=""><div class="b"><h3>${esc(m.name)}</h3>${st}<span class="tag">${esc(KIND[m.kind]||m.kind)}</span><div class="meta">${m.version?"v"+esc(m.version)+" · ":""}${esc(m.author)}</div><div>${esc(m.description)}</div></div></div>`);
+  }
+});
+</script>
+</body>
+</html>
